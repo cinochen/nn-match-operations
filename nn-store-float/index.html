@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NN商店入口浮窗管理 · 需求文档与页面预览</title>
+  <style>
+    :root{--green:#87d068;--green-dark:#3e8768;--green-soft:#eff9ed;--ink:#1f2a31;--muted:#7b8790;--line:#e1e9e6;--bg:#f2f6f4;--blue:#1890ff;--shadow:0 8px 22px rgba(29,67,52,.08)}
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+    button{font:inherit;cursor:pointer}.workbench{height:100vh;display:flex;flex-direction:column}.top{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;flex:0 0 auto}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#2e4d40}.brand-mark{width:29px;height:29px;border-radius:8px;background:var(--green-dark);color:#fff;display:grid;place-items:center;font-size:12px;letter-spacing:-1px}.title{font-size:15px}.crumb{color:#96a29f;font-size:12px}.top-actions{display:flex;align-items:center;gap:10px}.pill{background:var(--green-soft);color:#39805d;border:1px solid #d6edd9;border-radius:15px;padding:4px 10px;font-size:12px}.btn{border:1px solid #d6e0dc;background:#fff;color:#53646a;border-radius:5px;height:30px;padding:0 12px}.btn.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}.body{display:grid;grid-template-columns:minmax(420px,1fr) 6px minmax(560px,1fr);height:calc(100vh - 58px);flex:0 0 auto;min-height:0;overflow:hidden}.prd,.preview{min-width:0;min-height:0;overflow:hidden}.prd{background:#fbfdfc;display:flex;flex-direction:column}.prd-head{padding:18px 24px 15px;border-bottom:1px solid var(--line);background:#fff;flex:0 0 auto}.prd-kicker{font-size:11px;letter-spacing:1.5px;font-weight:700;color:var(--green-dark);margin-bottom:4px}.prd-head h1{font-size:21px;margin:0 0 4px;line-height:1.25}.prd-head p{margin:0;color:var(--muted);font-size:12px}.prd-content{padding:16px 20px 30px;overflow:auto;min-height:0;flex:1}.md-document{background:#fff;border:1px solid var(--line);border-radius:8px;padding:0;min-height:100%;height:100%;overflow:hidden}.md-document iframe{height:100%;min-height:0;width:100%;border:0;display:block}.preview{background:#e9efec;display:flex;flex-direction:column}.preview-head{height:44px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 18px;flex:0 0 auto}.preview-head span{font-size:12px;color:#74837f}.preview-label{display:flex;align-items:center;gap:7px}.live-dot{width:7px;height:7px;background:#52c41a;border-radius:50%;display:inline-block}.frame-wrap{padding:14px;flex:1;min-height:0;overflow:hidden}.frame-card{height:100%;background:#fff;border:1px solid #d7e2dd;border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}.frame-card iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#f4f7f6}.resizer{width:6px;background:#dce7e1;cursor:col-resize;flex:0 0 auto}.footnote{margin-top:10px;color:#98a49f;font-size:11px}@media(max-width:950px){.body{grid-template-columns:minmax(320px,1fr) 5px minmax(440px,1fr)}.prd-head{padding-left:18px;padding-right:18px}.prd-content{padding-left:14px;padding-right:14px}}
+  </style>
+</head>
+<body>
+  <div class="workbench">
+    <header class="top"><div class="brand"><span class="brand-mark">NN</span><span class="title">商店入口浮窗管理</span><span class="crumb">需求文档与前端页面预览</span></div><div class="top-actions"><span class="pill">产品评审工作台</span><button class="btn" onclick="document.querySelector('.prd-content').scrollTo({top:0,behavior:'smooth'})">回到文档顶部</button></div></header>
+    <div class="body">
+      <section class="prd">
+        <div class="prd-head"><div class="prd-kicker">PRD · MODULE 04A</div><h1>NN 商店入口浮窗管理</h1><p>左侧展示网页化需求文档，右侧对应后台页面交互。</p></div>
+        <div class="prd-content"><article id="md-document" class="md-document"><iframe title="详版需求文档网页" src="backoffice-store-float-prd-content.html"></iframe></article></div>
+      </section>
+      <div class="resizer" aria-hidden="true"></div>
+      <section class="preview"><div class="preview-head"><div class="preview-label"><span class="live-dot"></span><span>前端页面预览 · 商店入口浮窗管理</span></div><span>可点击右侧页面中的新增、编辑和筛选控件</span></div><div class="frame-wrap"><div class="frame-card"><iframe title="商店入口浮窗管理后台页面" src="backoffice-store-float-config.html"></iframe></div></div></section>
+    </div>
+  </div>
+  <script>
+    const resizer=document.querySelector('.resizer');const body=document.querySelector('.body');let dragging=false;resizer.addEventListener('mousedown',()=>dragging=true);window.addEventListener('mouseup',()=>dragging=false);window.addEventListener('mousemove',e=>{if(!dragging)return;const min=360,max=window.innerWidth-560;const left=Math.max(min,Math.min(max,e.clientX));body.style.gridTemplateColumns=left+'px 6px minmax(560px,1fr)'});
+  </script>
+</body>
+</html>
